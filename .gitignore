@@ -1,0 +1,32 @@
+# Environment & secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Incoming dropzone (raw files get landed unchanged into data/raw/YYYY-MM-DD/)
+data/incoming/*
+!data/incoming/.gitkeep
+
+# Local warehouse DB & temp files
+*.duckdb
+*.duckdb.wal
+warehouse/target/
+warehouse/dbt_packages/
+warehouse/logs/
+warehouse/.user.yml
+
+# Exports (uncomment if you want BI exports excluded)
+# data/exports/*.csv
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

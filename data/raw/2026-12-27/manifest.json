@@ -1,0 +1,13 @@
+{
+  "landing_date": "2026-12-27",
+  "files": [
+    {
+      "filename": "CommMktArrivals2012.xls",
+      "size_bytes": 3543552,
+      "sha256": "21875ba00b7ceebdc3b8c4e202f7f22c537b24425ab04ffeca8dc3719b8d5e64",
+      "source": "data.gov.in (manual drop to data/incoming)",
+      "landed_at_utc": "2026-12-27T13:48:45.612405+00:00",
+      "landing_date": "2026-12-27"
+    }
+  ]
+}

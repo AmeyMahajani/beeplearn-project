@@ -1,0 +1,24 @@
+# Planted Bad-Row Test Verification Evidence
+# Planted row: district='Bagalakot', market='BADAMI', commodity='PlantedBadCrop',
+#              year='2012', month='Dec', arrival='-999', unit='Litres'
+# dbt build exit code: 1 (EXPECTED non-zero failure)
+
+[0m14:04:28  2 of 83 START test accepted_values_stg_market_arrivals_month_num__1__2__3__4__5__6__7__8__9__10__11__12  [RUN]
+[0m14:04:28  3 of 83 START test accepted_values_stg_market_arrivals_unit_of_measure__Quintal__Numbers__Thousands  [RUN]
+[0m14:04:29  3 of 83 FAIL 1 accepted_values_stg_market_arrivals_unit_of_measure__Quintal__Numbers__Thousands  [[31mFAIL 1[0m in 0.09s]
+[0m14:04:29  2 of 83 PASS accepted_values_stg_market_arrivals_month_num__1__2__3__4__5__6__7__8__9__10__11__12  [[32mPASS[0m in 0.10s]
+[0m14:04:29  23 of 83 SKIP test accepted_values_dim_commodity_unit_of_measure__Quintal__Numbers__Thousands  [[33mSKIP[0m]
+[0m14:04:29  30 of 83 SKIP test accepted_values_dim_date_agri_season__Rabi__Zaid__Kharif .... [[33mSKIP[0m]
+[0m14:04:29  44 of 83 SKIP test accepted_values_int_market_monthly_profile_activity_tier__Small__Medium__Large  [[33mSKIP[0m]
+[0m14:04:29  52 of 83 SKIP test accepted_values_dim_market_activity_tier__Small__Medium__Large  [[33mSKIP[0m]
+[0m14:04:29  67 of 83 SKIP test accepted_values_fct_market_arrivals_unit_of_measure__Quintal__Numbers__Thousands  [[33mSKIP[0m]
+[0m14:04:29  69 of 83 SKIP test assert_no_negative_arrivals ................................. [[33mSKIP[0m]
+[0m14:04:29  [31mFailure in test accepted_values_stg_market_arrivals_unit_of_measure__Quintal__Numbers__Thousands (models\staging\schema.yml)[0m
+[0m14:04:29    Got 1 result, configured to fail if != 0
+[0m14:04:29    compiled code at target\compiled\beeplearn_warehouse\models\staging\schema.yml\accepted_values_stg_market_arr_7879878e127efe356fa98b4829027c27.sql
+[0m14:04:29  Done. PASS=17 WARN=0 ERROR=1 SKIP=65 NO-OP=0 TOTAL=83
+
+# After removing planted bad row and re-running dbt build:
+# dbt build exit code: 0 (PASS)
+[0m14:04:38  [32mCompleted successfully[0m
+[0m14:04:38  Done. PASS=84 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=84

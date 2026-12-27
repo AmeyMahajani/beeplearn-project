@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: raw_data_gov_in
+    description: >
+      Raw unchanged dataset landed from data.gov.in (Karnataka APMC Commodity-wise
+      Monthly Market Arrivals, 2012) into dated folders under data/raw/YYYY-MM-DD/.
+    schema: raw
+    tables:
+      - name: raw_market_arrivals
+        description: >
+          Raw APMC monthly commodity arrival records loaded verbatim as strings
+          with technical lineage metadata (_source_file, _landing_date, _row_num).
+        columns:
+          - name: district_name
+            description: Raw district name from source file (contains trailing bullet artifact in Bangalore Urban and uppercase MANDYA).
+          - name: taluk_name
+            description: Raw taluk (sub-district) name.
+          - name: market_name
+            description: Raw APMC market name.
+          - name: address
+            description: Raw APMC secretary postal address.
+          - name: telephone
+            description: Raw APMC office telephone number as text.
+          - name: commodity
+            description: Raw commodity name (contains trailing whitespace on 2,156 rows).
+          - name: year
+            description: Raw calendar year string (2012).
+          - name: month
+            description: Raw 3-letter month abbreviation (Jan-Dec).
+          - name: arrival
+            description: Raw arrival quantity string.
+          - name: unit
+            description: Raw unit of measure string (contains trailing whitespace on 21,170 rows).
+          - name: _source_file
+            description: Relative landing path (YYYY-MM-DD/filename).
+          - name: _landing_date
+            description: Folder date when raw file was landed unchanged.
+          - name: _row_num
+            description: 1-indexed row number inside the source spreadsheet.

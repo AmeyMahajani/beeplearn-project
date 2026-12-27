@@ -1,0 +1,16 @@
+[project]
+name = "beeplearn-warehouse"
+version = "0.1.0"
+description = "Dimensional data warehouse over a free Indian public dataset (data.gov.in) built with DuckDB and dbt Core."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "dbt-core>=1.9,<1.11",
+    "dbt-duckdb>=1.9,<1.11",
+    "duckdb>=1.2",
+    "pandas>=2.2",
+    "xlrd>=2.0.1",
+    "matplotlib>=3.9",
+    "python-dotenv>=1.0",
+    "requests>=2.32",
+]

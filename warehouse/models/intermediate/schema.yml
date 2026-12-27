@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: int_market_monthly_profile
+    description: >
+      Monthly operational profile per APMC market derived from real 2012 arrivals.
+      Classifies each market-month into an activity_tier (Small <=5, Medium 6-15,
+      Large >=16 active commodities) that drives SCD Type 2 version transitions in dim_market.
+    columns:
+      - name: market_nk
+        description: Natural key for the APMC market (standardized market_name).
+        data_tests:
+          - not_null
+      - name: month_date
+        description: First day of reporting month.
+        data_tests:
+          - not_null
+      - name: active_commodity_count
+        description: Distinct commodities reported in that market-month.
+        data_tests:
+          - not_null
+      - name: zero_arrival_count
+        description: Number of commodities reported with zero arrivals in that market-month.
+        data_tests:
+          - not_null
+      - name: quintal_arrival_qty
+        description: Total arrivals measured strictly in Quintals for that market-month.
+        data_tests:
+          - not_null
+      - name: activity_tier
+        description: Operational size band derived from distinct commodities reported that month.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Small', 'Medium', 'Large']

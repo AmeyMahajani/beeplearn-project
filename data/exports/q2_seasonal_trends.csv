@@ -1,0 +1,97 @@
+month_num,month_short,month_date,agri_season,commodity_group,total_quintals,market_commodity_records
+1,Jan,2012-01-01,Rabi,Cereals & Millets,4229010.0,399
+1,Jan,2012-01-01,Rabi,Spices & Plantation,2152451.0,220
+1,Jan,2012-01-01,Rabi,Vegetables & Others,1633610.0,462
+1,Jan,2012-01-01,Rabi,Pulses & Grams,995541.0,228
+1,Jan,2012-01-01,Rabi,"Fibres, Forest & Industrial",506813.0,57
+1,Jan,2012-01-01,Rabi,Oilseeds & Coconut,289254.0,164
+1,Jan,2012-01-01,Rabi,Fruits,245741.0,71
+1,Jan,2012-01-01,Rabi,Flowers,436.0,4
+2,Feb,2012-02-01,Rabi,Cereals & Millets,4202764.0,383
+2,Feb,2012-02-01,Rabi,Vegetables & Others,1277804.0,466
+2,Feb,2012-02-01,Rabi,Spices & Plantation,1189181.0,232
+2,Feb,2012-02-01,Rabi,Pulses & Grams,831987.0,239
+2,Feb,2012-02-01,Rabi,Oilseeds & Coconut,578051.0,158
+2,Feb,2012-02-01,Rabi,"Fibres, Forest & Industrial",330549.0,51
+2,Feb,2012-02-01,Rabi,Fruits,243089.0,71
+2,Feb,2012-02-01,Rabi,Flowers,617.0,5
+3,Mar,2012-03-01,Rabi,Cereals & Millets,3472192.0,390
+3,Mar,2012-03-01,Rabi,Vegetables & Others,1422029.0,435
+3,Mar,2012-03-01,Rabi,Spices & Plantation,1217805.0,257
+3,Mar,2012-03-01,Rabi,Oilseeds & Coconut,660431.0,164
+3,Mar,2012-03-01,Rabi,Pulses & Grams,546391.0,220
+3,Mar,2012-03-01,Rabi,Fruits,255982.0,65
+3,Mar,2012-03-01,Rabi,"Fibres, Forest & Industrial",210361.0,53
+3,Mar,2012-03-01,Rabi,Flowers,701.0,5
+4,Apr,2012-04-01,Zaid,Cereals & Millets,3340945.0,367
+4,Apr,2012-04-01,Zaid,Vegetables & Others,1224903.0,438
+4,Apr,2012-04-01,Zaid,Spices & Plantation,954047.0,242
+4,Apr,2012-04-01,Zaid,Pulses & Grams,452135.0,177
+4,Apr,2012-04-01,Zaid,Oilseeds & Coconut,287277.0,164
+4,Apr,2012-04-01,Zaid,"Fibres, Forest & Industrial",242519.0,52
+4,Apr,2012-04-01,Zaid,Fruits,204134.0,77
+4,Apr,2012-04-01,Zaid,Flowers,1176.0,8
+5,May,2012-05-01,Zaid,Cereals & Millets,5236692.0,371
+5,May,2012-05-01,Zaid,Vegetables & Others,1628962.0,448
+5,May,2012-05-01,Zaid,Spices & Plantation,874495.0,234
+5,May,2012-05-01,Zaid,Fruits,670042.0,90
+5,May,2012-05-01,Zaid,Pulses & Grams,508667.0,190
+5,May,2012-05-01,Zaid,Oilseeds & Coconut,345105.0,155
+5,May,2012-05-01,Zaid,"Fibres, Forest & Industrial",169708.0,56
+5,May,2012-05-01,Zaid,Flowers,1880.0,6
+6,Jun,2012-06-01,Zaid,Cereals & Millets,4307826.0,360
+6,Jun,2012-06-01,Zaid,Vegetables & Others,1581611.0,459
+6,Jun,2012-06-01,Zaid,Fruits,912631.0,85
+6,Jun,2012-06-01,Zaid,Spices & Plantation,723566.0,230
+6,Jun,2012-06-01,Zaid,Pulses & Grams,396705.0,191
+6,Jun,2012-06-01,Zaid,Oilseeds & Coconut,296073.0,162
+6,Jun,2012-06-01,Zaid,"Fibres, Forest & Industrial",63659.0,50
+6,Jun,2012-06-01,Zaid,Flowers,1154.0,6
+7,Jul,2012-07-01,Kharif,Cereals & Millets,3197912.0,368
+7,Jul,2012-07-01,Kharif,Vegetables & Others,1564869.0,473
+7,Jul,2012-07-01,Kharif,Spices & Plantation,672543.0,221
+7,Jul,2012-07-01,Kharif,Fruits,615915.0,105
+7,Jul,2012-07-01,Kharif,Pulses & Grams,366988.0,226
+7,Jul,2012-07-01,Kharif,Oilseeds & Coconut,303926.0,162
+7,Jul,2012-07-01,Kharif,"Fibres, Forest & Industrial",41147.0,46
+7,Jul,2012-07-01,Kharif,Flowers,23343.0,10
+8,Aug,2012-08-01,Kharif,Cereals & Millets,2389638.0,365
+8,Aug,2012-08-01,Kharif,Vegetables & Others,1813453.0,519
+8,Aug,2012-08-01,Kharif,Spices & Plantation,637247.0,198
+8,Aug,2012-08-01,Kharif,Pulses & Grams,331182.0,205
+8,Aug,2012-08-01,Kharif,Fruits,270284.0,88
+8,Aug,2012-08-01,Kharif,Oilseeds & Coconut,267865.0,157
+8,Aug,2012-08-01,Kharif,"Fibres, Forest & Industrial",112549.0,45
+8,Aug,2012-08-01,Kharif,Flowers,9464.0,11
+9,Sep,2012-09-01,Kharif,Cereals & Millets,2532080.0,361
+9,Sep,2012-09-01,Kharif,Vegetables & Others,2004189.0,498
+9,Sep,2012-09-01,Kharif,Spices & Plantation,695526.0,201
+9,Sep,2012-09-01,Kharif,Pulses & Grams,691232.0,184
+9,Sep,2012-09-01,Kharif,Fruits,254053.0,68
+9,Sep,2012-09-01,Kharif,Oilseeds & Coconut,191722.0,158
+9,Sep,2012-09-01,Kharif,"Fibres, Forest & Industrial",181714.0,44
+9,Sep,2012-09-01,Kharif,Flowers,4924.0,11
+10,Oct,2012-10-01,Kharif,Cereals & Millets,2710900.0,371
+10,Oct,2012-10-01,Kharif,Vegetables & Others,2582826.0,529
+10,Oct,2012-10-01,Kharif,Spices & Plantation,632533.0,197
+10,Oct,2012-10-01,Kharif,Pulses & Grams,472441.0,176
+10,Oct,2012-10-01,Kharif,Oilseeds & Coconut,395004.0,166
+10,Oct,2012-10-01,Kharif,Fruits,220185.0,83
+10,Oct,2012-10-01,Kharif,"Fibres, Forest & Industrial",204195.0,45
+10,Oct,2012-10-01,Kharif,Flowers,64296.0,10
+11,Nov,2012-11-01,Rabi,Cereals & Millets,3954662.0,390
+11,Nov,2012-11-01,Rabi,Vegetables & Others,2195959.0,523
+11,Nov,2012-11-01,Rabi,Spices & Plantation,601278.0,212
+11,Nov,2012-11-01,Rabi,Oilseeds & Coconut,386886.0,177
+11,Nov,2012-11-01,Rabi,"Fibres, Forest & Industrial",329657.0,60
+11,Nov,2012-11-01,Rabi,Pulses & Grams,322400.0,184
+11,Nov,2012-11-01,Rabi,Fruits,227008.0,75
+11,Nov,2012-11-01,Rabi,Flowers,679.0,8
+12,Dec,2012-12-01,Rabi,Cereals & Millets,6471585.0,399
+12,Dec,2012-12-01,Rabi,Vegetables & Others,1777794.0,531
+12,Dec,2012-12-01,Rabi,Pulses & Grams,775468.0,200
+12,Dec,2012-12-01,Rabi,Spices & Plantation,590646.0,214
+12,Dec,2012-12-01,Rabi,"Fibres, Forest & Industrial",535912.0,59
+12,Dec,2012-12-01,Rabi,Oilseeds & Coconut,426596.0,161
+12,Dec,2012-12-01,Rabi,Fruits,268507.0,84
+12,Dec,2012-12-01,Rabi,Flowers,14668.0,9

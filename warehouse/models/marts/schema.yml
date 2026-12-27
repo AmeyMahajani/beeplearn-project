@@ -1,0 +1,224 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: >
+      Monthly calendar dimension with quarter, Indian financial year (Apr-Mar),
+      and Indian agricultural cropping season (Rabi, Zaid, Kharif).
+    columns:
+      - name: date_sk
+        description: Surrogate key formatted as YYYYMMDD integer (first day of month).
+        data_tests:
+          - unique
+          - not_null
+      - name: month_date
+        description: First day of the calendar month (DATE).
+        data_tests:
+          - unique
+          - not_null
+      - name: year
+        description: Calendar year (integer).
+        data_tests:
+          - not_null
+      - name: quarter
+        description: Calendar quarter (1-4).
+        data_tests:
+          - not_null
+      - name: quarter_label
+        description: Quarter label formatted as 'Q1 2012'.
+      - name: month_num
+        description: Month number (1-12).
+        data_tests:
+          - not_null
+      - name: month_name
+        description: Full month name (January-December).
+      - name: month_short
+        description: Three-letter month name (Jan-Dec).
+      - name: days_in_month
+        description: Number of calendar days in the month.
+      - name: indian_fiscal_year
+        description: Indian fiscal year running April to March (e.g., FY2012-13).
+      - name: agri_season
+        description: Major Indian cropping season (Rabi=Nov-Mar, Zaid=Apr-Jun, Kharif=Jul-Oct).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Rabi', 'Zaid', 'Kharif']
+
+  - name: dim_location
+    description: >
+      Geographic hierarchy dimension for Karnataka districts and taluks.
+    columns:
+      - name: location_sk
+        description: Surrogate key MD5(district_name | taluk_name).
+        data_tests:
+          - unique
+          - not_null
+      - name: district_name
+        description: Standardized Karnataka district name (29 distinct).
+        data_tests:
+          - not_null
+      - name: taluk_name
+        description: Taluk (sub-district) name (147 distinct).
+        data_tests:
+          - not_null
+      - name: state_name
+        description: State name ('Karnataka').
+        data_tests:
+          - not_null
+
+  - name: dim_commodity
+    description: >
+      Commodity master dimension mapping all 156 commodities to their verified
+      1:1 unit of measure and analytical commodity group.
+    columns:
+      - name: commodity_sk
+        description: Surrogate key MD5(commodity_name).
+        data_tests:
+          - unique
+          - not_null
+      - name: commodity_name
+        description: Trimmed commodity name.
+        data_tests:
+          - unique
+          - not_null
+      - name: unit_of_measure
+        description: Measurement unit ('Quintal', 'Numbers', or 'Thousands').
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Quintal', 'Numbers', 'Thousands']
+      - name: commodity_group
+        description: Analytical category (Cereals & Millets, Pulses & Grams, Livestock, etc.).
+        data_tests:
+          - not_null
+
+  - name: dim_market
+    description: >
+      SCD Type 2 dimension for Karnataka APMC markets tracking historical shifts
+      in activity_tier (Small / Medium / Large) and directory attributes across
+      real 2012 monthly reporting intervals using a deterministic SQL merge.
+    columns:
+      - name: market_sk
+        description: Surrogate key MD5(market_nk | valid_from) uniquely identifying a market version.
+        data_tests:
+          - unique
+          - not_null
+      - name: market_nk
+        description: Natural key for the APMC market (standardized uppercase market_name).
+        data_tests:
+          - not_null
+      - name: market_name
+        description: APMC market name.
+        data_tests:
+          - not_null
+      - name: district_name
+        description: District containing the APMC market.
+        data_tests:
+          - not_null
+      - name: taluk_name
+        description: Taluk containing the APMC market.
+        data_tests:
+          - not_null
+      - name: address
+        description: APMC secretary office address.
+        data_tests:
+          - not_null
+      - name: telephone
+        description: APMC office telephone number.
+        data_tests:
+          - not_null
+      - name: activity_tier
+        description: Tracked SCD Type 2 operational tier based on distinct commodities reported (Small <=5, Medium 6-15, Large >=16).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Small', 'Medium', 'Large']
+      - name: version_num
+        description: Sequential version number per market (1, 2, 3, ...).
+        data_tests:
+          - not_null
+      - name: valid_from
+        description: Inclusive start date when this market version became effective.
+        data_tests:
+          - not_null
+      - name: valid_to
+        description: Inclusive end date when this version ended (NULL for the current version).
+      - name: is_current
+        description: True for the latest active version of each market (exactly 1 per market_nk).
+        data_tests:
+          - not_null
+      - name: last_observed_month
+        description: Last month_date observed inside this version range.
+      - name: months_in_version
+        description: Count of reporting months belonging to this version.
+
+  - name: fct_market_arrivals
+    description: >
+      Core star-schema fact table.
+      GRAIN: One row per APMC Market x Commodity x Reporting Month.
+      Point-in-time joined to SCD Type 2 dim_market on month_date between valid_from and valid_to.
+    columns:
+      - name: arrival_sk
+        description: Surrogate primary key MD5(market_name | commodity_name | year | month_num).
+        data_tests:
+          - unique
+          - not_null
+      - name: date_sk
+        description: Foreign key to dim_date.date_sk.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_sk
+      - name: location_sk
+        description: Foreign key to dim_location.location_sk.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: location_sk
+      - name: commodity_sk
+        description: Foreign key to dim_commodity.commodity_sk.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_commodity')
+                field: commodity_sk
+      - name: market_sk
+        description: Point-in-time foreign key to SCD Type 2 dim_market.market_sk.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_market')
+                field: market_sk
+      - name: month_date
+        description: First day of the reporting month (degenerate date for convenience).
+        data_tests:
+          - not_null
+      - name: unit_of_measure
+        description: Degenerate unit label matching dim_commodity ('Quintal', 'Numbers', 'Thousands'). Never sum across different units.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Quintal', 'Numbers', 'Thousands']
+      - name: arrival_qty
+        description: Quantity of commodity arriving at the market during the month (non-negative).
+        data_tests:
+          - not_null
+      - name: is_zero_arrival
+        description: True when reported arrival_qty equals 0.
+        data_tests:
+          - not_null
+      - name: _source_file
+        description: Raw file lineage path relative to data/raw/.
+      - name: _landing_date
+        description: Raw folder landing date.

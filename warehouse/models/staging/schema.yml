@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: stg_market_arrivals
+    description: >
+      Cleaned, trimmed, and type-cast view of Karnataka APMC monthly commodity
+      market arrivals (2012). Fixes stray unicode bullet in 'Bangalore Urban',
+      normalizes 'MANDYA' casing, trims whitespace in Commodity/Unit/Telephone,
+      and derives month_date.
+    columns:
+      - name: stg_arrival_id
+        description: Deterministic MD5 hash of (market_name, commodity_name, arrival_year, month_num).
+        data_tests:
+          - unique
+          - not_null
+      - name: month_date
+        description: First day of the reporting month (DATE).
+        data_tests:
+          - not_null
+      - name: district_name
+        description: Standardized district name (29 Karnataka districts).
+        data_tests:
+          - not_null
+      - name: taluk_name
+        description: Trimmed taluk name (147 taluks).
+        data_tests:
+          - not_null
+      - name: market_name
+        description: Uppercase standardized APMC market name (148 markets).
+        data_tests:
+          - not_null
+      - name: address
+        description: Cleaned APMC secretary postal address.
+        data_tests:
+          - not_null
+      - name: telephone
+        description: Cleaned APMC office telephone number.
+        data_tests:
+          - not_null
+      - name: commodity_name
+        description: Trimmed commodity name (156 commodities).
+        data_tests:
+          - not_null
+      - name: arrival_year
+        description: Calendar year of the arrival report.
+        data_tests:
+          - not_null
+      - name: month_num
+        description: Calendar month number (1-12).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      - name: month_short
+        description: Three-letter month abbreviation.
+        data_tests:
+          - not_null
+      - name: arrival_qty
+        description: Reported arrival quantity expressed in unit_of_measure.
+        data_tests:
+          - not_null
+      - name: unit_of_measure
+        description: Measurement unit for arrival_qty (never sum across different units).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Quintal', 'Numbers', 'Thousands']
+      - name: is_zero_arrival
+        description: True when arrival_qty equals 0.
+        data_tests:
+          - not_null
+      - name: _source_file
+        description: Raw landing relative file path.
+      - name: _landing_date
+        description: Date folder when raw file was landed.
+      - name: _row_num
+        description: Original row number in source spreadsheet.

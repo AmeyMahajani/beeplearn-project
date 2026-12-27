@@ -1,0 +1,21 @@
+district_name,commodity_name,commodity_group,total_quintals,reporting_markets,district_total_quintals,pct_of_state_quintals
+Bangalore Urban,Onion,Vegetables & Others,6623416.0,1,23370442.0,24.28
+Bangalore Urban,Rice,Cereals & Millets,6217661.0,1,23370442.0,24.28
+Shimoga,Maize,Cereals & Millets,4066428.0,7,7865409.0,8.17
+Raichur,Paddy,Cereals & Millets,3763824.0,4,5530816.0,5.75
+Davanagere,Maize,Cereals & Millets,3004017.0,6,6592641.0,6.85
+Koppal,Paddy,Cereals & Millets,2975781.0,2,3383221.0,3.51
+Bangalore Urban,Potato,Vegetables & Others,2891646.0,1,23370442.0,24.28
+Haveri,Maize,Cereals & Millets,2709603.0,5,4691759.0,4.87
+Davanagere,Paddy,Cereals & Millets,2561322.0,5,6592641.0,6.85
+Bellary,Paddy,Cereals & Millets,2322898.0,5,3740440.0,3.89
+Shimoga,Paddy,Cereals & Millets,2178423.0,7,7865409.0,8.17
+Gulbarga,Tur,Pulses & Grams,1650487.0,6,3583473.0,3.72
+Hassan,Green Ginger,Spices & Plantation,1585149.0,6,4407892.0,4.58
+Mandya,Jaggery,Spices & Plantation,1519662.0,6,2351281.0,2.44
+Kolar,Tomato,Vegetables & Others,1485063.0,4,4905890.0,5.1
+Kolar,Rice,Cereals & Millets,1140806.0,5,4905890.0,5.1
+Tumukur,Copra,Oilseeds & Coconut,1103015.0,7,2888723.0,3.0
+Mysore,Paddy,Cereals & Millets,1032768.0,7,4332661.0,4.5
+Hassan,Maize,Cereals & Millets,990434.0,6,4407892.0,4.58
+Tumukur,Paddy,Cereals & Millets,927491.0,8,2888723.0,3.0
