@@ -1,11 +1,10 @@
--- SCD Type 2 Dimension: APMC Market
+-- SCD Type 2 market dimension
 -- Grain: 1 row per market version (market_nk x valid_from)
--- Tracks historical changes in operational activity_tier (Small / Medium / Large),
--- plus directory attributes (address, telephone), across real monthly 2012 snapshots
--- using a deterministic gaps-and-islands SQL merge.
---   * valid_from: inclusive start date of this version
---   * valid_to:   inclusive end date of this version (NULL for current version)
---   * is_current: TRUE for the latest version of each market (exactly 1 per market_nk)
+-- Tracks monthly changes in activity_tier (Small / Medium / Large), plus address
+-- and telephone, using a gaps-and-islands SQL merge over 2012 monthly profiles.
+--   valid_from: inclusive start date
+--   valid_to:   inclusive end date (NULL when current)
+--   is_current: true for the latest row per market_nk
 
 with monthly as (
 

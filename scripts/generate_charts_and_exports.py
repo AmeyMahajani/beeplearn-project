@@ -138,7 +138,7 @@ def main() -> None:
         d_plot = dist_top.sort_values("total_quintals", ascending=True)
         bars = ax.barh(d_plot["district_name"], d_plot["total_quintals"] / 1e6, color="#0F766E")
         ax.set_xlabel("Total Arrivals (Million Quintals)")
-        ax.set_title("Q1: Top 10 Karnataka Districts by APMC Arrivals (2012, Quintals Only)", fontsize=12, fontweight="bold", pad=12)
+        ax.set_title("Top 10 Karnataka Districts by APMC Arrivals (2012, Quintals)", fontsize=11.5, fontweight="bold", pad=10)
         ax.xaxis.set_major_formatter(mticker.FormatStrFormatter("%.1fM"))
         for bar, pct in zip(bars, d_plot["pct_share"]):
             w = bar.get_width()
@@ -156,7 +156,7 @@ def main() -> None:
         colors = [season_colors[s] for s in m_tot["agri_season"]]
         bars = ax.bar(m_tot["month_short"], m_tot["total_quintals"] / 1e6, color=colors, edgecolor="white", linewidth=0.8)
         ax.set_ylabel("Total Arrivals (Million Quintals)")
-        ax.set_title("Q2: Monthly APMC Commodity Arrivals by Cropping Season (2012)", fontsize=12, fontweight="bold", pad=12)
+        ax.set_title("Monthly APMC Commodity Arrivals by Cropping Season (2012)", fontsize=11.5, fontweight="bold", pad=10)
         ax.yaxis.set_major_formatter(mticker.FormatStrFormatter("%.1fM"))
         for bar in bars:
             h = bar.get_height()
@@ -178,12 +178,12 @@ def main() -> None:
             color=["#7C3AED" if v > 1 else "#0284C7" for v in top_m["scd2_versions"]],
         )
         ax.set_xlabel("Distinct Commodities Traded in 2012")
-        ax.set_title("Q3: Most Diverse Karnataka APMC Markets & SCD2 Tier Changes (2012)", fontsize=12, fontweight="bold", pad=12)
+        ax.set_title("Top 12 APMC Markets by Commodity Diversity (2012)", fontsize=11.5, fontweight="bold", pad=10)
         for bar, vers in zip(c_bars, top_m["scd2_versions"]):
             w = bar.get_width()
-            lbl = f"{int(w)} commodities · {int(vers)} SCD2 ver"
+            lbl = f"{int(w)} ({int(vers)} ver)" if int(vers) > 1 else f"{int(w)} (1 ver)"
             ax.text(w + 0.6, bar.get_y() + bar.get_height() / 2, lbl, va="center", fontsize=8, color="#1E293B")
-        ax.set_xlim(0, top_m["distinct_commodities_2012"].max() * 1.38)
+        ax.set_xlim(0, top_m["distinct_commodities_2012"].max() * 1.24)
         ax.legend(
             handles=[
                 Patch(color="#7C3AED", label="Changed activity_tier (>1 SCD2 version)"),

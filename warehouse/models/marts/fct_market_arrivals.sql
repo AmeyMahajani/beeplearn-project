@@ -1,18 +1,14 @@
 /*
-GRAIN: One row per APMC Market x Commodity x Reporting Month
-       (uniquely identified by natural tuple: market_name, commodity_name, month_date;
-        surrogate key: arrival_sk; star FKs: date_sk, location_sk, commodity_sk, market_sk).
+Grain: 1 row per APMC market x commodity x month
+       (natural key: market_name, commodity_name, month_date; PK: arrival_sk)
 
-IMPORTANT UNIT RULE:
-       arrival_qty is expressed in unit_of_measure ('Quintal', 'Numbers', or 'Thousands').
-       Never sum arrival_qty across different units without filtering on unit_of_measure.
+Note on units:
+       arrival_qty is in unit_of_measure ('Quintal', 'Numbers', or 'Thousands').
+       Filter by unit_of_measure before summing.
 
-SCD TYPE 2 JOIN:
-       Joins point-in-time to dim_market on:
-         stg.month_date >= dm.valid_from
-         AND (dm.valid_to IS NULL OR stg.month_date <= dm.valid_to)
-       ensuring every fact row links to the market's active activity_tier version
-       as of that reporting month.
+SCD2 join:
+       Joins point-in-time to dim_market where month_date falls between
+       valid_from and valid_to (or valid_to is null).
 */
 
 with stg as (

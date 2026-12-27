@@ -97,9 +97,8 @@ models:
 
   - name: dim_market
     description: >
-      SCD Type 2 dimension for Karnataka APMC markets tracking historical shifts
-      in activity_tier (Small / Medium / Large) and directory attributes across
-      real 2012 monthly reporting intervals using a deterministic SQL merge.
+      SCD Type 2 dimension for Karnataka APMC markets tracking monthly changes
+      in activity_tier (Small / Medium / Large) and directory fields across 2012.
     columns:
       - name: market_sk
         description: Surrogate key MD5(market_nk | valid_from) uniquely identifying a market version.

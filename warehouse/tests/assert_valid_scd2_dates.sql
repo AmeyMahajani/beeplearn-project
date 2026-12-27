@@ -1,8 +1,7 @@
--- Custom singular test: validate SCD Type 2 invariants on dim_market.
--- Checks:
---   1. valid_to is never earlier than valid_from
---   2. Every market_nk has exactly 1 row with is_current = true
---   3. No overlapping date intervals exist for the same market_nk
+-- Checks SCD Type 2 rules on dim_market:
+--   1. valid_to >= valid_from when not null
+--   2. One row with is_current = true per market_nk
+--   3. No overlapping date ranges for the same market_nk
 
 with bad_bounds as (
     select

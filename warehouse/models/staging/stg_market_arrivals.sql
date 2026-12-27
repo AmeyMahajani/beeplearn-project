@@ -41,7 +41,7 @@ cleaned as (
         cast(trim(arrival) as double) as arrival_qty,
         trim(unit) as unit_of_measure,
 
-        -- Audit metadata
+        -- Lineage columns
         _source_file,
         cast(_landing_date as date) as _landing_date,
         cast(_row_num as integer) as _row_num

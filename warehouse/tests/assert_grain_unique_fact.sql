@@ -1,5 +1,5 @@
--- Custom singular test: verify fct_market_arrivals grain uniqueness
--- (1 row per market_sk x commodity_sk x date_sk — catches any SCD2 fanout).
+-- Checks that fct_market_arrivals stays unique on (market_sk, commodity_sk, date_sk)
+-- so an SCD2 join can never fan out rows.
 select
     market_sk,
     commodity_sk,

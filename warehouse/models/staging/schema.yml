@@ -9,7 +9,7 @@ models:
       and derives month_date.
     columns:
       - name: stg_arrival_id
-        description: Deterministic MD5 hash of (market_name, commodity_name, arrival_year, month_num).
+        description: MD5 hash of (market_name, commodity_name, arrival_year, month_num).
         data_tests:
           - unique
           - not_null
